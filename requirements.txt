@@ -1,0 +1,35 @@
+# --- BACKEND & WEB API ---
+flask>=3.0.0
+flask-cors>=4.0.0
+python-dotenv>=1.0.0
+
+# --- AI & LLM ORCHESTRATION ---
+# Letting pip pick the best 2026 compatible versions
+langchain>=1.2.10
+langchain-core>=1.2.13
+langchain-community>=0.3.0
+langchain-google-genai>=4.2.0
+openai>=1.60.0
+
+# --- DATA SCRAPING & LOADERS ---
+beautifulsoup4>=4.12.2
+requests>=2.31.0
+pypdf>=4.1.0
+
+# --- PREDICTIVE ANALYTICS & DATA ---
+# Essential for Scikit-Learn stability
+numpy>=1.26.4,<2.0.0
+pandas>=2.2.0
+scikit-learn>=1.3.2
+xgboost>=2.0.3
+sentence-transformers>=2.4.0
+
+# --- DATABASE & STORAGE ---
+sqlalchemy>=2.0.0
+langchain-chroma>=0.1.2
+chromadb>=0.5.4
+faiss-cpu>=1.10.0
+
+# --- UTILS ---
+# Removed the strict ==2.5.3 to fix the LangChain conflict
+pydantic>=2.7.4
