@@ -1,50 +1,55 @@
 import os
 import sys
+from dotenv import load_dotenv
 
-# Ensure parent directory is in path to import from utils and campaigns
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+# --- PATH FIX: Ensures sibling modules are findable ---
+current_dir = os.path.dirname(os.path.abspath(__file__))
+src_path = os.path.dirname(current_dir)
+if src_path not in sys.path:
+    sys.path.insert(0, src_path)
+# --------------------------------------------------------------------------
 
 from utils.llm_client import get_llm
-from campaigns.retriever import get_relevant_context # Importing your new retriever
+from campaigns.retriever import get_relevant_context
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 
-def generate_smart_campaign(product_query):
+# Load environment variables
+load_dotenv()
+
+def generate_smart_campaign(user_id, product_query):
     """
-    Retrieves relevant info from the vector DB and generates a marketing campaign.
+    Retrieves user-specific context and generates a grounded marketing campaign.
     """
-    # 1. FETCH CONTEXT: Smartly search your company documents/website data
-    print(f"🔍 Searching knowledge base for: {product_query}...")
-    context = get_relevant_context(product_query)
+    
+    # 1. FETCH CONTEXT: Pull data only from this specific user's database
+    print(f"🔍 [User: {user_id}] Searching knowledge base for: {product_query}...")
+    context = get_relevant_context(product_query, user_id=user_id)
     
     if not context or len(context.strip()) < 10:
-        return "⚠️ Error: No relevant information found in the knowledge base. Please run ingestion.py first."
+        return f"⚠️ Error: No relevant information found for user '{user_id}'. Please run ingestion first."
 
     # 2. INITIALIZE LLM (Gemini 3 Flash)
     llm = get_llm()
     if not llm:
-        return "Error: Could not initialize LLM."
+        return "❌ Error: Could not initialize LLM."
 
-    # 3. DEFINE PROMPT: Combined Persona + Retrieved Context
+    # 3. DEFINE SAAS PROMPT: Context-Grounded Persona
     prompt = ChatPromptTemplate.from_messages([
-        ("system", """You are a World-Class B2B Copywriter and Marketing Strategist. 
-        Use the following retrieved product details to create a compelling campaign.
-        
-        Framework: AIDA (Attention, Interest, Desire, Action).
-        Tone: Professional, Innovative, and Persuasive.
-        Constraint: Use ONLY the facts provided in the context. Do not hallucinate specs."""),
+        ("system", """You are an elite B2B Copywriter. 
+        Create a campaign using the provided context. 
+        Strictly follow the AIDA framework.
+        Constraint: Use ONLY the facts provided. Do not invent features."""),
         
         ("human", """
         USER QUERY: {query}
         RETRIVED CONTEXT: {context}
         
-        Please provide the output in this format:
-        ---
-        1. EMAIL SUBJECT LINE
-        2. COLD EMAIL (AIDA Structure)
-        3. LINKEDIN POST (Include 3 hashtags)
-        4. SALES PITCH HOOK
-        ---""")
+        Format your response as:
+        1. EMAIL SUBJECT
+        2. COLD EMAIL (AIDA)
+        3. LINKEDIN POST (3 hashtags)
+        """)
     ])
 
     # 4. EXECUTE CHAIN
@@ -57,14 +62,16 @@ def generate_smart_campaign(product_query):
         })
         return response
     except Exception as e:
-        return f"Campaign generation failed: {str(e)}"
+        return f"❌ Campaign generation failed: {str(e)}"
 
 if __name__ == "__main__":
-    print("--- 🚀 Initializing RAG Campaign Generation ---")
+    # TEST: Generate a campaign for 'test_user_123'
+    print("--- 🚀 Testing SaaS Campaign Generator ---")
     
-    # Example: Even if you just type "camera", it will find the iPhone 16 Pro camera specs
-    product_topic = "iPhone 16 Pro Camera" 
+    # This matches the user_id we used in ingestion.py
+    user_id = "test_user_123"
+    product_topic = "iPhone 16 Pro Camera features" 
     
-    result = generate_smart_campaign(product_topic)
-    print("\nGenerated Campaign:\n")
+    result = generate_smart_campaign(user_id, product_topic)
+    print(f"\nGenerated Campaign for {user_id}:\n")
     print(result)

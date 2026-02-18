@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MarketMinds AI Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-white p-10">
+    <div class="max-w-2xl mx-auto bg-slate-800 p-8 rounded-xl shadow-2xl border border-slate-700">
+        <h1 class="text-3xl font-bold mb-6 text-blue-400">🚀 MarketMinds AI Orchestrator</h1>
+        
+        <div class="space-y-4">
+            <input id="url" type="text" placeholder="Competitor URL" class="w-full p-3 rounded bg-slate-700 border-none" value="https://www.apple.com/iphone-16-pro/">
+            <input id="prod" type="text" placeholder="Product Name" class="w-full p-3 rounded bg-slate-700 border-none" value="iPhone 16 Pro">
+            <button onclick="runDemo()" class="w-full bg-blue-600 hover:bg-blue-500 p-4 rounded-lg font-bold transition">Run Full AI Analysis</button>
+        </div>
+
+        <div id="loader" class="hidden mt-6 text-center animate-pulse text-yellow-400">AI is thinking... checking logs in terminal...</div>
+        <pre id="output" class="mt-6 p-4 bg-black rounded text-green-400 text-sm overflow-auto max-h-60"></pre>
+    </div>
+
+    <script>
+        async function runDemo() {
+            document.getElementById('loader').classList.remove('hidden');
+            const res = await fetch('http://127.0.0.1:8000/api/v1/onboard-and-analyze', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    user_id: "test_user_123",
+                    url: document.getElementById('url').value,
+                    product_name: document.getElementById('prod').value
+                })
+            });
+            const data = await res.json();
+            document.getElementById('loader').classList.add('hidden');
+            document.getElementById('output').innerText = JSON.stringify(data, null, 2);
+        }
+    </script>
+</body>
+</html>

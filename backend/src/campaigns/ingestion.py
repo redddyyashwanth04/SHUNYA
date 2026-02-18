@@ -1,51 +1,60 @@
 import os
+import sys
 from dotenv import load_dotenv
-from langchain_community.document_loaders import WebBaseLoader, PyPDFDirectoryLoader
+
+# --- PATH FIX: Ensures 'campaigns' and 'utils' are findable ---
+current_dir = os.path.dirname(os.path.abspath(__file__))
+src_path = os.path.dirname(current_dir) # This points to 'src'
+if src_path not in sys.path:
+    sys.path.insert(0, src_path)
+# --------------------------------------------------------------------------
+
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_chroma import Chroma
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
+from campaigns.crawler import scrape_url 
 
-# 1. Resolve USER_AGENT warning
-os.environ["USER_AGENT"] = "MarketMinds_RAG_Bot/1.0"
-
+# Load API Key for the embedding model
 load_dotenv()
 
-def build_knowledge_base(urls=None, pdf_dir="./data/documents"):
+def build_user_knowledge_base(user_id, urls):
     """
-    Ingests and vectorizes company data using the 2026 stable Gemini model.
+    Scrapes URLs and saves vectors to an isolated user directory.
     """
+    if not os.getenv("GOOGLE_API_KEY"):
+        return "❌ Error: GOOGLE_API_KEY missing in .env"
+
+    # 1. Fetch and Clean Data using crawler.py
     docs = []
+    for url in urls:
+        # FIXED: Added user_id to match the updated crawler signature
+        docs.extend(scrape_url(url, user_id=user_id)) 
     
-    # Load Web Content
-    if urls:
-        loader = WebBaseLoader(urls)
-        docs.extend(loader.load())
-        
-    # Load Local PDFs
-    if os.path.exists(pdf_dir):
-        pdf_loader = PyPDFDirectoryLoader(pdf_dir)
-        docs.extend(pdf_loader.load())
-
     if not docs:
-        return "⚠️ No documents found. Please check your URLs or data/documents folder."
+        return "❌ Failed: No content retrieved from URLs."
 
-    # 2. Smart Chunking (1000 chars is ideal for marketing copy)
+    # 2. Split into chunks for optimal retrieval
     text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=100)
     chunks = text_splitter.split_documents(docs)
 
-    # 3. Use the NEW 2026 stable embedding model
-    # Note: this model uses 3072 dimensions for higher accuracy.
+    # 3. Initialize Embedding Model
     embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
 
-    # 4. Create and persist the Vector DB
+    # 4. Define SaaS isolated path
+    base_dir = os.path.dirname(src_path)
+    user_db_path = os.path.join(base_dir, "data", user_id, "chroma_db")
+
+    # 5. Save to ChromaDB
     vector_db = Chroma.from_documents(
         documents=chunks,
         embedding=embeddings,
-        persist_directory="./data/chroma_db"
+        persist_directory=user_db_path
     )
-    return f"✅ Success! Ingested {len(chunks)} chunks into ChromaDB."
+    
+    return f"✅ Success: Knowledge base built for {user_id} at {user_db_path}"
 
 if __name__ == "__main__":
-    # Test with a live URL
+    print("--- 🧠 Initializing SaaS Ingestion ---")
     test_urls = ["https://www.apple.com/iphone-16-pro/"]
-    print(build_knowledge_base(urls=test_urls))
+    result = build_user_knowledge_base(user_id="test_user_123", urls=test_urls)
+    print(result)

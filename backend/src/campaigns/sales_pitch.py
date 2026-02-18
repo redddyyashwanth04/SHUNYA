@@ -1,47 +1,61 @@
 import os
 import sys
+from dotenv import load_dotenv
 
-# Standard path setup
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+# --- PATH FIX: Ensures sibling modules and utils are findable ---
+current_dir = os.path.dirname(os.path.abspath(__file__))
+src_path = os.path.dirname(current_dir)
+if src_path not in sys.path:
+    sys.path.insert(0, src_path)
+# --------------------------------------------------------------------------
 
 from utils.llm_client import get_llm
 from campaigns.retriever import get_relevant_context
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 
-def generate_personalized_pitch(prospect_profile, product_name):
+# Load environment variables
+load_dotenv()
+
+def generate_personalized_pitch(user_id, prospect_profile, product_name):
     """
-    Combines RAG product data with a prospect's bio to create a tailored pitch.
+    Combines user-specific product data with a prospect's bio for a tailored pitch.
     """
-    # 1. Get Product Facts from Vector DB
-    product_context = get_relevant_context(product_name)
     
+    # 1. Fetch Product Context for this specific SaaS user
+    print(f"🔍 [User: {user_id}] Tailoring pitch for product: {product_name}...")
+    product_context = get_relevant_context(product_name, user_id=user_id)
+    
+    if not product_context:
+        return f"⚠️ Error: No product data found for user '{user_id}'. Please upload data first."
+
     # 2. Initialize LLM
     llm = get_llm()
     
-    # 3. Personalized Sales Prompt
+    # 3. Define the Personalized Sales Prompt
     prompt = ChatPromptTemplate.from_messages([
-        ("system", """You are a High-Ticket Sales Executive. 
-        Your goal is to connect a product's unique value to a specific person's career and needs.
+        ("system", """You are a High-Ticket Sales Closer. 
+        Your goal is to connect product value to a prospect's specific career needs.
         
         Strategy:
-        - Mention a specific detail from their profile to build rapport.
-        - Bridge their current role to a problem the product solves.
-        - Use a soft-CTA (Call to Action) asking for a brief chat."""),
+        - Identify a pain point in the prospect's profile.
+        - Bridge that pain point to a feature in the product context.
+        - Keep it conversational, not corporate."""),
         
         ("human", """
-        PROSPECT PROFILE: {profile}
-        PRODUCT DATA: {context}
+        PROSPECT BIO: {profile}
+        PRODUCT CONTEXT: {context}
         
-        Task: Write a highly personalized 1-on-1 sales pitch for {product}.
+        Task: Write a personalized 1-on-1 pitch for {product}.
         Format:
-        - SUBJECT: (Personalized)
-        - THE HOOK: (Reference their profile)
-        - THE BRIDGE: (Connect product value to their role)
-        - THE ASK: (Low-friction request)
+        - SUBJECT: (Hook-driven)
+        - THE OPENER: (Reference their profile)
+        - THE VALUE: (Bridge context to their role)
+        - THE CALL TO ACTION: (Low-friction request)
         """)
     ])
 
+    # 4. Execute Chain
     chain = prompt | llm | StrOutputParser()
 
     try:
@@ -51,11 +65,16 @@ def generate_personalized_pitch(prospect_profile, product_name):
             "product": product_name
         })
     except Exception as e:
-        return f"Pitch generation failed: {str(e)}"
+        return f"❌ Pitch generation failed: {str(e)}"
 
 if __name__ == "__main__":
-    # TEST CASE
-    prospect_bio = "Marketing Manager at a Series B Fintech startup. Focused on scaling lead gen and reducing CAC."
-    product = "AI Marketing Automation Suite"
+    # TEST: Generate a pitch for 'test_user_123'
+    print("--- 🎯 Testing SaaS Sales Pitcher ---")
     
-    print(generate_personalized_pitch(prospect_bio, product))
+    user_id = "test_user_123"
+    prospect_bio = "Head of Digital Transformation at a mid-sized retail chain. Struggling with high CAC."
+    product = "iPhone 16 Pro"
+    
+    result = generate_personalized_pitch(user_id, prospect_bio, product)
+    print(f"\nPersonalized Pitch for {user_id}:\n")
+    print(result)
