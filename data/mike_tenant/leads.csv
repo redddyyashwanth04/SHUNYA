@@ -1,0 +1,11 @@
+name,company,engagement_score,company_size_score,industry
+Acme Corp,Acme Corp,95,88,SaaS
+Globex,Globex,82,75,Manufacturing
+Initech,Initech,45,60,Tech
+Umbrella Corp,Umbrella Corp,68,70,Pharma
+Stark Industries,Stark Industries,92,85,Defense
+Wayne Enterprises,Wayne Enterprises,78,82,Technology
+Oscorp,Oscorp,55,45,Research
+Cyberdyne,Cyberdyne,35,40,AI
+Massive Dynamic,Massive Dynamic,88,90,Science
+Aperture Science,Aperture Science,42,38,Research

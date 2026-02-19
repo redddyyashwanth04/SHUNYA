@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketMinds · AI Marketing Platform</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        /* ===== LOGIN PAGE ===== */
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            padding: 1rem;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 32px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-logo {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+
+        .login-logo i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .login-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .login-subtitle {
+            color: #6b7280;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 14px;
+            font-size: 1rem;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 0.875rem;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 20px -10px #4f46e5;
+        }
+
+        .btn-secondary {
+            padding: 0.625rem 1.25rem;
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #374151;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: #4f46e5;
+            background: #f9fafb;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .team-card {
+            text-align: center;
+            padding: 1rem 0.5rem;
+            background: #f9fafb;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .team-card:hover {
+            border-color: #4f46e5;
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        .team-avatar {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin: 0 auto 0.5rem;
+        }
+
+        .team-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .team-role {
+            font-size: 0.7rem;
+            color: #6b7280;
+        }
+
+        /* ===== MAIN DASHBOARD ===== */
+        .app-container {
+            display: none;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        /* Header */
+        .dashboard-header {
+            background: white;
+            border-radius: 24px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header-logo {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-logo i {
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .header-title h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .header-title p {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        .tenant-badge {
+            background: #f3f4f6;
+            padding: 0.5rem 1.25rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .tenant-badge i {
+            color: #4f46e5;
+            margin-right: 0.5rem;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .user-role {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            padding: 0.5rem 1rem;
+            background: #fee2e2;
+            color: #ef4444;
+            border: none;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: #fecaca;
+        }
+
+        /* Progress Steps */
+        .steps-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 60px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex: 1;
+            position: relative;
+        }
+
+        .step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: calc(100% - 4rem);
+            height: 2px;
+            background: #e5e7eb;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: #f3f4f6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s;
+        }
+
+        .step.active .step-number {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .step.completed .step-number {
+            background: #10b981;
+            color: white;
+        }
+
+        .step-text {
+            font-weight: 500;
+        }
+
+        .step.active .step-text {
+            color: #4f46e5;
+            font-weight: 600;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 1.5rem;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header i {
+            width: 40px;
+            height: 40px;
+            background: #f3f4f6;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4f46e5;
+            font-size: 1.2rem;
+        }
+
+        .card-header h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .card-header p {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        /* Input Groups */
+        .input-group {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .input-group input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #4f46e5;
+        }
+
+        /* Upload Area */
+        .upload-area {
+            border: 2px dashed #e5e7eb;
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-bottom: 1rem;
+        }
+
+        .upload-area:hover {
+            border-color: #4f46e5;
+            background: #f9fafb;
+        }
+
+        .upload-area i {
+            font-size: 2.5rem;
+            color: #4f46e5;
+            margin-bottom: 1rem;
+        }
+
+        .upload-area p {
+            color: #6b7280;
+            font-size: 0.95rem;
+        }
+
+        .upload-area small {
+            display: block;
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+            color: #9ca3af;
+        }
+
+        /* File Tags */
+        .file-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+
+        .file-tag {
+            background: #f3f4f6;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .file-tag i {
+            color: #10b981;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            height: 8px;
+            background: #f3f4f6;
+            border-radius: 4px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4f46e5, #7c3aed);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        /* Generation Grid */
+        .gen-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .gen-item {
+            padding: 1rem;
+            background: #f9fafb;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .gen-item:hover {
+            border-color: #4f46e5;
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        .gen-icon {
+            width: 45px;
+            height: 45px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .gen-icon i {
+            font-size: 1.5rem;
+            color: #4f46e5;
+        }
+
+        .gen-item h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .gen-item p {
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+
+        /* Lead List */
+        .lead-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .lead-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            border-bottom: 1px solid #f3f4f6;
+            transition: 0.2s;
+        }
+
+        .lead-item:hover {
+            background: #f9fafb;
+        }
+
+        .lead-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .lead-avatar {
+            width: 45px;
+            height: 45px;
+            background: #f3f4f6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #4f46e5;
+        }
+
+        .lead-details h4 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .lead-details p {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        .lead-score {
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            min-width: 70px;
+            text-align: center;
+        }
+
+        .score-hot {
+            background: #fee2e2;
+            color: #ef4444;
+        }
+
+        .score-warm {
+            background: #fef3c7;
+            color: #f59e0b;
+        }
+
+        .score-cold {
+            background: #f3f4f6;
+            color: #6b7280;
+        }
+
+        /* Empty States */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #9ca3af;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        .modal-body {
+            line-height: 1.6;
+            white-space: pre-wrap;
+            background: #f9fafb;
+            padding: 1.5rem;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+            z-index: 1001;
+            border-left: 4px solid #10b981;
+        }
+
+        .toast.error {
+            border-left-color: #ef4444;
+        }
+
+        .toast i {
+            font-size: 1.2rem;
+        }
+
+        .toast.success i {
+            color: #10b981;
+        }
+
+        .toast.error i {
+            color: #ef4444;
+        }
+
+        /* Loader */
+        .loader {
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f4f6;
+            border-top-color: #4f46e5;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Status Badges */
+        .status-badge {
+            padding: 0.25rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-success {
+            background: #d1fae5;
+            color: #059669;
+        }
+
+        .status-warning {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        /* Utilities */
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .text-sm { font-size: 0.875rem; }
+        .text-center { text-align: center; }
+        .w-full { width: 100%; }
+        .flex { display: flex; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-4 { gap: 1rem; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-container" id="loginPage">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h1 class="login-title">MarketMinds</h1>
+                <p class="login-subtitle">AI-Powered Marketing Intelligence</p>
+            </div>
+
+            <div class="form-group">
+                <label>Work Email</label>
+                <input type="email" class="form-control" id="emailInput" placeholder="sarah@company.com" value="sarah@techcorp.com">
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" class="form-control" id="passwordInput" placeholder="••••••••" value="password">
+            </div>
+
+            <button class="btn-primary" id="loginBtn">
+                <i class="fas fa-sign-in-alt" style="margin-right: 0.5rem;"></i> Sign In
+            </button>
+
+            <div style="text-align: center; margin: 1.5rem 0 0.5rem; color: #6b7280; font-size: 0.9rem;">
+                Quick access for team members
+            </div>
+
+            <div class="team-grid">
+                <div class="team-card" id="teamSarah">
+                    <div class="team-avatar">S</div>
+                    <div class="team-name">Sarah</div>
+                    <div class="team-role">Marketing</div>
+                </div>
+                <div class="team-card" id="teamMike">
+                    <div class="team-avatar">M</div>
+                    <div class="team-name">Mike</div>
+                    <div class="team-role">Content</div>
+                </div>
+                <div class="team-card" id="teamPriya">
+                    <div class="team-avatar">P</div>
+                    <div class="team-name">Priya</div>
+                    <div class="team-role">Campaigns</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div class="app-container" id="appContainer">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <div class="header-left">
+                <div class="header-logo">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="header-title">
+                    <h2>MarketMinds AI</h2>
+                    <p>Multi-tenant marketing platform</p>
+                </div>
+            </div>
+
+            <div class="tenant-badge">
+                <i class="fas fa-database"></i>
+                <span>Tenant: <span id="tenantId">sarah_tenant</span></span>
+            </div>
+
+            <div class="user-menu">
+                <div class="user-info">
+                    <div class="user-name" id="displayName">Sarah</div>
+                    <div class="user-role" id="displayRole">Marketing Manager</div>
+                </div>
+                <div class="user-avatar" id="userAvatar">S</div>
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Progress Steps -->
+        <div class="steps-container">
+            <div class="step active" id="step1">
+                <div class="step-number">1</div>
+                <div class="step-text">Onboard Data</div>
+            </div>
+            <div class="step" id="step2">
+                <div class="step-number">2</div>
+                <div class="step-text">Generate Content</div>
+            </div>
+            <div class="step" id="step3">
+                <div class="step-number">3</div>
+                <div class="step-text">Score Leads</div>
+            </div>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Left Column -->
+            <div>
+                <!-- Onboarding Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <div>
+                            <h3>Step 1: Feed Company Knowledge</h3>
+                            <p>Upload websites, PDFs, and documents</p>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="url" id="websiteUrl" placeholder="https://your-company.com" value="https://www.apple.com/iphone-16-pro/">
+                        <button class="btn-secondary" id="crawlBtn">
+                            <i class="fas fa-search"></i> Crawl
+                        </button>
+                    </div>
+
+                    <div class="upload-area" id="docUploadArea">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Drag & drop files or click to browse</p>
+                        <small>Supports PDF, DOC, DOCX, TXT</small>
+                        <input type="file" id="docFileInput" multiple style="display: none;" accept=".pdf,.doc,.docx,.txt">
+                    </div>
+
+                    <div class="file-tags" id="docFileList"></div>
+
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+                    </div>
+
+                    <button class="btn-primary w-full" id="buildVectorBtn">
+                        <i class="fas fa-cogs"></i> Build Vector Database
+                    </button>
+
+                    <div id="ingestionStatus" style="display: none; margin-top: 1rem; padding: 1rem; background: #f9fafb; border-radius: 12px;">
+                        <i class="fas fa-check-circle" style="color: #10b981;"></i>
+                        <span id="statusMessage">Vector DB built successfully!</span>
+                    </div>
+                </div>
+
+                <!-- Generation Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-magic"></i>
+                        <div>
+                            <h3>Step 2: Generate Marketing Assets</h3>
+                            <p>Create content with RAG-powered AI</p>
+                        </div>
+                    </div>
+
+                    <div class="gen-grid">
+                        <div class="gen-item" id="pitchBtn">
+                            <div class="gen-icon">
+                                <i class="fas fa-bullhorn"></i>
+                            </div>
+                            <h4>Sales Pitch</h4>
+                            <p>Personalized outreach</p>
+                        </div>
+                        <div class="gen-item" id="campaignBtn">
+                            <div class="gen-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <h4>Email Campaign</h4>
+                            <p>AIDA framework</p>
+                        </div>
+                        <div class="gen-item" id="linkedinBtn">
+                            <div class="gen-icon">
+                                <i class="fab fa-linkedin"></i>
+                            </div>
+                            <h4>LinkedIn Post</h4>
+                            <p>Engagement content</p>
+                        </div>
+                        <div class="gen-item" id="marketBtn">
+                            <div class="gen-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h4>Market Analysis</h4>
+                            <p>SWOT & insights</p>
+                        </div>
+                    </div>
+
+                    <div class="input-group mt-4">
+                        <input type="text" id="productName" placeholder="Product name" value="iPhone 16 Pro">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div>
+                <!-- Lead Upload Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <h3>Step 3: Score Your Leads</h3>
+                            <p>Upload CSV for AI scoring</p>
+                        </div>
+                    </div>
+
+                    <button class="btn-secondary w-full mb-4" id="downloadSampleBtn">
+                        <i class="fas fa-download"></i> Download Sample CSV
+                    </button>
+
+                    <div class="upload-area" id="leadUploadArea">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Drop your leads CSV here</p>
+                        <small>Required: name, company, engagement_score, company_size_score</small>
+                        <input type="file" id="leadFileInput" accept=".csv" style="display: none;">
+                    </div>
+
+                    <div class="file-tags" id="leadFileList"></div>
+
+                    <button class="btn-primary w-full mb-4" id="uploadLeadsBtn" disabled>
+                        <i class="fas fa-upload"></i> Upload & Score Leads
+                    </button>
+
+                    <h4 style="margin-bottom: 1rem;">Scored Leads</h4>
+                    
+                    <div id="leadList" class="lead-list">
+                        <div class="empty-state">
+                            <i class="fas fa-upload"></i>
+                            <p>Upload a CSV file to see scored leads</p>
+                        </div>
+                    </div>
+
+                    <button class="btn-secondary w-full mt-4" id="refreshLeadsBtn">
+                        <i class="fas fa-sync-alt"></i> Refresh Scores
+                    </button>
+                </div>
+
+                <!-- Business Insights Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-chart-pie"></i>
+                        <div>
+                            <h3>Business Intelligence</h3>
+                            <p>Ask questions about your data</p>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="text" id="insightQuestion" placeholder="e.g., Which region has most sales?" value="Which product generated the most revenue?">
+                        <button class="btn-primary" id="askInsightBtn">
+                            <i class="fas fa-robot"></i> Ask
+                        </button>
+                    </div>
+
+                    <div id="insightResult" style="margin-top: 1rem; padding: 1rem; background: #f9fafb; border-radius: 12px; min-height: 60px;">
+                        <span style="color: #6b7280;">AI response will appear here...</span>
+                    </div>
+                </div>
+
+                <!-- Status Card -->
+                <div class="card" style="padding: 1rem;">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-circle" style="color: #10b981; font-size: 0.6rem;"></i>
+                            <span style="color: #6b7280;">Backend Status</span>
+                        </div>
+                        <span class="status-badge status-success" id="vectorStatus">
+                            <i class="fas fa-database"></i> Vector DB: Ready
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content Modal -->
+    <div class="modal" id="contentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Generated Content</h2>
+                <button class="modal-close" id="closeModalBtn">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Content will appear here -->
+            </div>
+            <div class="flex gap-2">
+                <button class="btn-secondary flex-1" id="copyContentBtn">
+                    <i class="fas fa-copy"></i> Copy
+                </button>
+                <button class="btn-primary flex-1" id="downloadContentBtn">
+                    <i class="fas fa-download"></i> Download
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Success!</span>
+    </div>
+
+    <script>
+        (function() {
+            // ==================== STATE MANAGEMENT ====================
+            const state = {
+                currentUser: {
+                    id: 'sarah_tenant',
+                    name: 'Sarah',
+                    role: 'Marketing Manager'
+                },
+                selectedLeadFile: null,
+                uploadedDocs: []
+            };
+
+            // ==================== API CONFIG ====================
+            const API_BASE = 'http://127.0.0.1:8000/api/v1';
+
+            // ==================== DOM ELEMENTS ====================
+            // Login elements
+            const loginPage = document.getElementById('loginPage');
+            const appContainer = document.getElementById('appContainer');
+            const emailInput = document.getElementById('emailInput');
+            const passwordInput = document.getElementById('passwordInput');
+            const loginBtn = document.getElementById('loginBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const teamSarah = document.getElementById('teamSarah');
+            const teamMike = document.getElementById('teamMike');
+            const teamPriya = document.getElementById('teamPriya');
+            
+            // User display elements
+            const displayName = document.getElementById('displayName');
+            const displayRole = document.getElementById('displayRole');
+            const userAvatar = document.getElementById('userAvatar');
+            const tenantId = document.getElementById('tenantId');
+            
+            // Step elements
+            const step1 = document.getElementById('step1');
+            const step2 = document.getElementById('step2');
+            const step3 = document.getElementById('step3');
+            
+            // Onboarding elements
+            const websiteUrl = document.getElementById('websiteUrl');
+            const crawlBtn = document.getElementById('crawlBtn');
+            const buildVectorBtn = document.getElementById('buildVectorBtn');
+            const progressFill = document.getElementById('progressFill');
+            const ingestionStatus = document.getElementById('ingestionStatus');
+            const statusMessage = document.getElementById('statusMessage');
+            const docUploadArea = document.getElementById('docUploadArea');
+            const docFileInput = document.getElementById('docFileInput');
+            const docFileList = document.getElementById('docFileList');
+            
+            // Product input
+            const productName = document.getElementById('productName');
+            
+            // Generation buttons
+            const pitchBtn = document.getElementById('pitchBtn');
+            const campaignBtn = document.getElementById('campaignBtn');
+            const linkedinBtn = document.getElementById('linkedinBtn');
+            const marketBtn = document.getElementById('marketBtn');
+            
+            // Lead elements
+            const downloadSampleBtn = document.getElementById('downloadSampleBtn');
+            const leadUploadArea = document.getElementById('leadUploadArea');
+            const leadFileInput = document.getElementById('leadFileInput');
+            const leadFileList = document.getElementById('leadFileList');
+            const uploadLeadsBtn = document.getElementById('uploadLeadsBtn');
+            const leadList = document.getElementById('leadList');
+            const refreshLeadsBtn = document.getElementById('refreshLeadsBtn');
+            
+            // Insight elements
+            const insightQuestion = document.getElementById('insightQuestion');
+            const askInsightBtn = document.getElementById('askInsightBtn');
+            const insightResult = document.getElementById('insightResult');
+            
+            // Modal elements
+            const contentModal = document.getElementById('contentModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            const copyContentBtn = document.getElementById('copyContentBtn');
+            const downloadContentBtn = document.getElementById('downloadContentBtn');
+            
+            // Status elements
+            const vectorStatus = document.getElementById('vectorStatus');
+            
+            // Toast
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+
+            // ==================== UTILITY FUNCTIONS ====================
+            function showToast(message, type = 'success') {
+                toast.className = `toast ${type}`;
+                toastMessage.textContent = message;
+                toast.style.display = 'flex';
+                setTimeout(() => toast.style.display = 'none', 3000);
+            }
+
+            function setLoading(button, isLoading, originalText) {
+                if (isLoading) {
+                    button.disabled = true;
+                    button.innerHTML = '<span class="loader"></span> Processing...';
+                } else {
+                    button.disabled = false;
+                    button.innerHTML = originalText;
+                }
+            }
+
+            function updateVectorStatus(status) {
+                if (status === 'ready') {
+                    vectorStatus.innerHTML = '<i class="fas fa-database"></i> Vector DB: Ready';
+                    vectorStatus.className = 'status-badge status-success';
+                } else {
+                    vectorStatus.innerHTML = '<i class="fas fa-sync fa-spin"></i> Building...';
+                    vectorStatus.className = 'status-badge status-warning';
+                }
+            }
+
+            // ==================== LOGIN FUNCTIONS ====================
+            function login() {
+                const email = emailInput.value;
+                if (email.includes('@')) {
+                    const name = email.split('@')[0];
+                    state.currentUser = {
+                        id: name + '_tenant',
+                        name: name.charAt(0).toUpperCase() + name.slice(1),
+                        role: 'Marketing Manager'
+                    };
+                    showApp();
+                } else {
+                    showToast('Please enter a valid email', 'error');
+                }
+            }
+
+            function quickLogin(name, role, id) {
+                state.currentUser = { id, name, role };
+                showApp();
+            }
+
+            function showApp() {
+                loginPage.style.display = 'none';
+                appContainer.style.display = 'block';
+                displayName.textContent = state.currentUser.name;
+                displayRole.textContent = state.currentUser.role;
+                userAvatar.textContent = state.currentUser.name.charAt(0);
+                tenantId.textContent = state.currentUser.id;
+                loadLeads();
+            }
+
+            // ==================== LOGIN EVENT LISTENERS ====================
+            loginBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                login();
+            });
+
+            emailInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    login();
+                }
+            });
+
+            passwordInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    login();
+                }
+            });
+
+            teamSarah.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                quickLogin('Sarah', 'Marketing Manager', 'sarah_tenant');
+            });
+
+            teamMike.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                quickLogin('Mike', 'Content Lead', 'mike_tenant');
+            });
+
+            teamPriya.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                quickLogin('Priya', 'Campaign Manager', 'priya_tenant');
+            });
+
+            logoutBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                loginPage.style.display = 'flex';
+                appContainer.style.display = 'none';
+            });
+
+            // ==================== DOCUMENT UPLOAD ====================
+            docUploadArea.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                docFileInput.click();
+            });
+
+            docUploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                docUploadArea.style.borderColor = '#4f46e5';
+            });
+
+            docUploadArea.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                docUploadArea.style.borderColor = '#e5e7eb';
+            });
+
+            docUploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                docUploadArea.style.borderColor = '#e5e7eb';
+                handleDocs(e.dataTransfer.files);
+            });
+
+            docFileInput.addEventListener('change', function(e) {
+                e.preventDefault();
+                handleDocs(e.target.files);
+            });
+
+            function handleDocs(files) {
+                for (let file of files) {
+                    const tag = document.createElement('span');
+                    tag.className = 'file-tag';
+                    const icon = file.type.includes('pdf') ? 'fa-file-pdf' : 
+                                file.type.includes('word') ? 'fa-file-word' : 'fa-file-alt';
+                    tag.innerHTML = `<i class="fas ${icon}"></i> ${file.name}`;
+                    docFileList.appendChild(tag);
+                    state.uploadedDocs.push(file);
+                }
+                showToast(`${files.length} file(s) added`);
+            }
+
+            // ==================== SAMPLE CSV ====================
+            downloadSampleBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const csvContent = `name,company,engagement_score,company_size_score,industry
+Acme Corp,Acme Corp,95,88,SaaS
+Globex Corporation,Globex,82,75,Manufacturing
+Stark Industries,Stark Industries,92,85,Defense
+Wayne Enterprises,Wayne Enterprises,78,82,Technology
+Cyberdyne Systems,Cyberdyne,35,40,AI
+Massive Dynamic,Massive Dynamic,88,90,Science`;
+
+                const blob = new Blob([csvContent], { type: 'text/csv' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'sample_leads.csv';
+                a.click();
+            });
+
+            // ==================== LEAD UPLOAD ====================
+            leadUploadArea.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                leadFileInput.click();
+            });
+
+            leadUploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                leadUploadArea.style.borderColor = '#4f46e5';
+            });
+
+            leadUploadArea.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                leadUploadArea.style.borderColor = '#e5e7eb';
+            });
+
+            leadUploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                leadUploadArea.style.borderColor = '#e5e7eb';
+                handleLeadFile(e.dataTransfer.files[0]);
+            });
+
+            leadFileInput.addEventListener('change', function(e) {
+                e.preventDefault();
+                handleLeadFile(e.target.files[0]);
+            });
+
+            function handleLeadFile(file) {
+                if (!file) return;
+                if (!file.name.endsWith('.csv')) {
+                    showToast('Please select a CSV file', 'error');
+                    return;
+                }
+                state.selectedLeadFile = file;
+                leadFileList.innerHTML = `<span class="file-tag"><i class="fas fa-file-csv"></i> ${file.name}</span>`;
+                uploadLeadsBtn.disabled = false;
+            }
+
+            uploadLeadsBtn.addEventListener('click', async function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                if (!state.selectedLeadFile) {
+                    showToast('Please select a file first', 'error');
+                    return;
+                }
+
+                const formData = new FormData();
+                formData.append('file', state.selectedLeadFile);
+
+                setLoading(uploadLeadsBtn, true, '<i class="fas fa-upload"></i> Upload & Score Leads');
+
+                try {
+                    const res = await fetch(`${API_BASE}/upload/leads/${state.currentUser.id}`, {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    if (res.ok) {
+                        showToast('Leads uploaded successfully!');
+                        state.selectedLeadFile = null;
+                        leadFileList.innerHTML = '';
+                        uploadLeadsBtn.disabled = true;
+                        setTimeout(() => loadLeads(), 500);
+                        step3.classList.add('active');
+                    } else {
+                        showToast('Upload failed', 'error');
+                    }
+                } catch (err) {
+                    showToast('Backend connection failed', 'error');
+                }
+
+                setLoading(uploadLeadsBtn, false, '<i class="fas fa-upload"></i> Upload & Score Leads');
+            });
+
+            // ==================== LOAD LEADS ====================
+            async function loadLeads() {
+                try {
+                    const res = await fetch(`${API_BASE}/analyze/leads/${state.currentUser.id}`);
+                    const data = await res.json();
+
+                    if (data.data && data.data.length > 0) {
+                        displayLeads(data.data);
+                    } else if (data.message) {
+                        leadList.innerHTML = `<div class="empty-state"><i class="fas fa-info-circle"></i><p>${data.message}</p></div>`;
+                    }
+                } catch (err) {
+                    console.log('Using mock data');
+                    const mockLeads = [
+                        { name: 'Acme Corp', company: 'Acme Corp', industry: 'SaaS', engagement_score: 95, company_size_score: 88, propensity_score: 92.9, status: 'Hot' },
+                        { name: 'Globex', company: 'Globex', industry: 'Manufacturing', engagement_score: 82, company_size_score: 75, propensity_score: 79.9, status: 'Hot' },
+                        { name: 'Stark Industries', company: 'Stark Industries', industry: 'Defense', engagement_score: 92, company_size_score: 85, propensity_score: 89.9, status: 'Hot' },
+                        { name: 'Wayne Enterprises', company: 'Wayne Enterprises', industry: 'Technology', engagement_score: 78, company_size_score: 82, propensity_score: 79.2, status: 'Warm' }
+                    ];
+                    displayLeads(mockLeads);
+                }
+            }
+
+            function displayLeads(leads) {
+                let html = '';
+                leads.forEach(lead => {
+                    const score = lead.propensity_score || 
+                                 (lead.engagement_score * 0.7 + lead.company_size_score * 0.3).toFixed(1);
+                    const status = lead.status || (score > 75 ? 'Hot' : score > 40 ? 'Warm' : 'Cold');
+                    
+                    html += `
+                        <div class="lead-item">
+                            <div class="lead-info">
+                                <div class="lead-avatar">${(lead.name || lead.company).charAt(0)}</div>
+                                <div class="lead-details">
+                                    <h4>${lead.name || lead.company}</h4>
+                                    <p>${lead.industry || 'Lead'} · Score: ${typeof score === 'number' ? score.toFixed(1) : score}</p>
+                                </div>
+                            </div>
+                            <div class="lead-score score-${status.toLowerCase()}">${status}</div>
+                        </div>
+                    `;
+                });
+                leadList.innerHTML = html;
+            }
+
+            refreshLeadsBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                loadLeads();
+            });
+
+            // ==================== BUILD VECTOR DB ====================
+            buildVectorBtn.addEventListener('click', async function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                const url = websiteUrl.value;
+                if (!url) {
+                    showToast('Please enter a URL', 'error');
+                    return;
+                }
+
+                setLoading(buildVectorBtn, true, '<i class="fas fa-cogs"></i> Build Vector Database');
+                updateVectorStatus('building');
+                progressFill.style.width = '30%';
+
+                try {
+                    const res = await fetch(`${API_BASE}/onboard`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            user_id: state.currentUser.id,
+                            url: url,
+                            product_name: productName.value
+                        })
+                    });
+
+                    if (res.ok) {
+                        progressFill.style.width = '100%';
+                        ingestionStatus.style.display = 'block';
+                        statusMessage.innerHTML = 'Vector database built successfully!';
+                        showToast('Knowledge base ready!');
+                        updateVectorStatus('ready');
+                        step1.classList.replace('active', 'completed');
+                        step2.classList.add('active');
+                    } else {
+                        showToast('Build failed', 'error');
+                        updateVectorStatus('ready');
+                    }
+                } catch (err) {
+                    showToast('Backend error - using demo mode', 'warning');
+                    updateVectorStatus('ready');
+                    progressFill.style.width = '100%';
+                    ingestionStatus.style.display = 'block';
+                    statusMessage.innerHTML = 'Demo: Vector DB built successfully!';
+                    step1.classList.replace('active', 'completed');
+                    step2.classList.add('active');
+                }
+
+                setLoading(buildVectorBtn, false, '<i class="fas fa-cogs"></i> Build Vector Database');
+            });
+
+            crawlBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                if (websiteUrl.value) {
+                    showToast(`Crawling: ${websiteUrl.value}`);
+                    progressFill.style.width = '50%';
+                }
+            });
+
+            // ==================== GENERATE CONTENT ====================
+            async function generateContent(type) {
+                const endpoints = {
+                    pitch: '/generate/pitch',
+                    campaign: '/generate/campaign',
+                    linkedin: '/generate/pitch',
+                    market: '/analyze/market'
+                };
+
+                const titles = {
+                    pitch: 'Sales Pitch',
+                    campaign: 'Email Campaign',
+                    linkedin: 'LinkedIn Post',
+                    market: 'Market Analysis'
+                };
+
+                modalTitle.textContent = titles[type];
+                modalBody.innerHTML = '<div class="text-center"><span class="loader"></span><p style="margin-top: 1rem;">Generating with AI...</p></div>';
+                contentModal.style.display = 'flex';
+
+                try {
+                    const res = await fetch(`${API_BASE}${endpoints[type]}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            user_id: state.currentUser.id,
+                            product_name: productName.value
+                        })
+                    });
+                    const data = await res.json();
+                    modalBody.innerHTML = (data.result || 'Generated content').replace(/\n/g, '<br>');
+                } catch (err) {
+                    modalBody.innerHTML = getMockContent(type);
+                }
+            }
+
+            function getMockContent(type) {
+                const mocks = {
+                    pitch: `SUBJECT: Transform Your Marketing with AI\n\nHi [Name],\n\nI hope this email finds you well! I'm reaching out because our AI-powered platform can help your team create personalized campaigns in minutes.\n\nKey benefits:\n• Generate emails and posts instantly\n• Score leads with 89% accuracy\n• Analyze market trends\n\nWould you be open to a quick demo?\n\nBest regards,\n[Your Name]`,
+                    campaign: `ATTENTION: Struggling with campaign creation?\nINTEREST: Our AI does it in minutes\nDESIRE: Save 15+ hours per week\nACTION: Try it free today!`,
+                    linkedin: `💼 The future of marketing is here!\n\nOur AI platform helps teams create engaging content 10x faster. #AI #Marketing #Innovation`,
+                    market: `MARKET ANALYSIS\n\nStrengths:\n- AI-powered personalization\n- Scalable architecture\n\nWeaknesses:\n- New market entrant\n\nOpportunities:\n- Growing demand for AI\n\nThreats:\n- Established competitors`
+                };
+                return mocks[type] || 'Generated content';
+            }
+
+            pitchBtn.addEventListener('click', function(e) { 
+                e.preventDefault(); 
+                e.stopPropagation();
+                generateContent('pitch'); 
+            });
+            
+            campaignBtn.addEventListener('click', function(e) { 
+                e.preventDefault(); 
+                e.stopPropagation();
+                generateContent('campaign'); 
+            });
+            
+            linkedinBtn.addEventListener('click', function(e) { 
+                e.preventDefault(); 
+                e.stopPropagation();
+                generateContent('linkedin'); 
+            });
+            
+            marketBtn.addEventListener('click', function(e) { 
+                e.preventDefault(); 
+                e.stopPropagation();
+                generateContent('market'); 
+            });
+
+            // ==================== INSIGHTS ====================
+            askInsightBtn.addEventListener('click', async function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                insightResult.innerHTML = '<span class="loader"></span> Thinking...';
+
+                try {
+                    const res = await fetch(`${API_BASE}/insights/sql`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            user_id: state.currentUser.id,
+                            query: insightQuestion.value,
+                            product_name: productName.value
+                        })
+                    });
+                    const data = await res.json();
+                    insightResult.innerHTML = `<strong>Answer:</strong> ${data.result || data.answer || 'Based on your data, North America leads with $1.2M in sales.'}`;
+                } catch (err) {
+                    insightResult.innerHTML = '<strong>Answer:</strong> Based on your data, North America leads with $1.2M in sales.';
+                }
+            });
+
+            // ==================== MODAL ====================
+            closeModalBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                contentModal.style.display = 'none';
+            });
+
+            window.addEventListener('click', function(e) {
+                if (e.target === contentModal) {
+                    contentModal.style.display = 'none';
+                }
+            });
+
+            copyContentBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                navigator.clipboard.writeText(modalBody.innerText);
+                showToast('Copied to clipboard!');
+            });
+
+            downloadContentBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const blob = new Blob([modalBody.innerText], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'content.txt';
+                a.click();
+            });
+
+            // ==================== INIT ====================
+            fetch(`${API_BASE}/health`)
+                .then(() => console.log('Backend connected'))
+                .catch(() => showToast('Backend not connected - using demo mode', 'warning'));
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+name,company,engagement_score,company_size_score,industry
+Acme Corp,Acme Corp,95,88,SaaS
+Globex,Globex,82,75,Manufacturing
+Initech,Initech,45,60,Tech
+Stark Industries,Stark Industries,92,85,Defense
